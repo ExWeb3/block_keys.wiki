@@ -1,30 +1,6 @@
 # BlockKeys
 
-**WIP Elixir implementation of BIP44 Blockchain Wallet. Do not use this, it's just a learning implementation.**
-
-BIP44 supports a [large number of coin types](https://github.com/satoshilabs/slips/blob/master/slip-0044.md).
-
-
-## Installation
-
-If [available in Hex](https://hex.pm/docs/publish), the package can be installed
-by adding `bitcoin_addresses` to your list of dependencies in `mix.exs`:
-
-```elixir
-def deps do
-  [
-    {:block_keys, "~> 0.1.0"}
-  ]
-end
-```
-
-Documentation can be generated with [ExDoc](https://github.com/elixir-lang/ex_doc)
-and published on [HexDocs](https://hexdocs.pm). Once published, the docs can
-be found at [https://hexdocs.pm/bitcoin_addresses](https://hexdocs.pm/bitcoin_addresses).
-
-## BIP32 Mnemonic
-
-### Generate 24 word phrase
+## Generate 24 word phrase
 
 The mnemonic generator from random entropy is currently implemented. 
 The BIP32Mnemonic module will output 24 mnemonic words corresponding to a 256bit entropy.
@@ -42,7 +18,7 @@ The steps to generate the mnemonic words are the following:
 - Split result into 11 bit sequences -> 24 sequences
 - Map each 11 bit value to a word in the predefined dictionary
 
-### Restore entropy given phrase
+## Restore entropy given phrase
 
 ```
 iex(1)> BlockKeys.Bip32Mnemonic.entropy_from_phrase("fade joy announce clever yellow special near expand bus jealous memory usual just daughter bring oppose tone bind cloud mosquito route warfare engage champion")
@@ -60,7 +36,7 @@ The steps to restore the entropy given the phrase are:
 - Convert each chunk into a byte (8 bits)
 - Convert the byte list into a binary
 
-### Generate seed from mnemonic phrase and optional password
+## Generate seed from mnemonic phrase and optional password
 
 To generate the final seed that will in turn derive our tree of private in public addresses we will use a key stretching function called PBKDF2.
 The hashing function we will use is HMAC-SHA512 with 2048 iterations. 
@@ -80,7 +56,7 @@ Here are the steps:
 - Repeat this 2048 times. The mnemonic phrase parameter stays the same, while the data is the xor of the current and previous result
 - The final binary is encoded in hex
 
-### Calculate master private key hash from private key and chain code
+## Calculate master private key hash from private key and chain code
 
 ```
 iex(1)> %{ private_key: private_key, chain_code: chain_code } = BlockKeys.Bip32Mnemonic.master_keys(seed)
@@ -122,7 +98,7 @@ The child extended private key is converted to an extended public key.
 This key can be deployed and used to generate un-hardened (normal) addresses without exposing any private keys. Using our child private key we 
 can watch for incoming transactions.
 
-### From public key to Bitcoin Address or Ethereum Address
+## From public key to Bitcoin Address or Ethereum Address
 
 ```
 iex(1)> xpub = "xpub6FhGWXgKmE4HPRkoc4sxvkQY5NJfR9pa6C22SRcy4PsMpvekgpGjHsNGr6SnHV4K3134nd9bEZX8PTX3HEyeQTZT9UPM5TfcfpdReEafTXN"
