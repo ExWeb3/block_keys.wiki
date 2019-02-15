@@ -84,13 +84,13 @@ Here are the steps:
 ```
 iex(1)> xprv = "xprv9s21ZrQH143K3BwM39ubv3fkaHxCN6M4roETEg68Jviq9AnbRjmqVAF4qJHkoLqgSv2bNqYTnRNY9yBQhjNYceZ1NxiDe8WcNJAeWetCvfR"
 "xprv9s21ZrQH143K3BwM39ubv3fkaHxCN6M4roETEg68Jviq9AnbRjmqVAF4qJHkoLqgSv2bNqYTnRNY9yBQhjNYceZ1NxiDe8WcNJAeWetCvfR"
-iex(2)> child_xprv = BlockKeys.derive(xprv, "m/44'/0'/0'")
+iex(2)> child_xprv = BlockKeys.Derivation.derive(xprv, "m/44'/0'/0'")
 "xprv9yAYtNSBnu2ojv5BR1b8T39t8oPnbzG8H8CbEHnhBhoXWf441nRA3zDW7PFBL4wkz7CNqtbhr4YVnLuSquiR1QPJgk72jVN8uZ4S2UkuLVk"
 iex(3)> child_xpub = BlockKeys.Bip32Mnemonic.master_public_key(child_xprv) 
 "xpub6C9uHsy5dGb6xQ9eX388pB6cgqEH1SyyeM8C2gCJk3LWPTPCZKjQbnXyxfCy6uTSoEqL26V73ofvyJFbPdPmwza5EuNTyA5EQFDTA3bgH9w"
-iex(4)> BlockKeys.derive(child_xpub, "M/0/0")
+iex(4)> BlockKeys.Derivation.derive(child_xpub, "M/0/0")
 "xpub6FhGWXgKmE4HPRkoc4sxvkQY5NJfR9pa6C22SRcy4PsMpvekgpGjHsNGr6SnHV4K3134nd9bEZX8PTX3HEyeQTZT9UPM5TfcfpdReEafTXN"
-iex(5)> BlockKeys.derive(xprv, "M/44'/0'/0'/0/0")
+iex(5)> BlockKeys.Derivation.derive(xprv, "M/44'/0'/0'/0/0")
 "xpub6FhGWXgKmE4HPRkoc4sxvkQY5NJfR9pa6C22SRcy4PsMpvekgpGjHsNGr6SnHV4K3134nd9bEZX8PTX3HEyeQTZT9UPM5TfcfpdReEafTXN"
 ```
 
@@ -104,8 +104,8 @@ can watch for incoming transactions.
 ```
 iex(1)> xpub = "xpub6FhGWXgKmE4HPRkoc4sxvkQY5NJfR9pa6C22SRcy4PsMpvekgpGjHsNGr6SnHV4K3134nd9bEZX8PTX3HEyeQTZT9UPM5TfcfpdReEafTXN"
 "xpub6FhGWXgKmE4HPRkoc4sxvkQY5NJfR9pa6C22SRcy4PsMpvekgpGjHsNGr6SnHV4K3134nd9bEZX8PTX3HEyeQTZT9UPM5TfcfpdReEafTXN"
-iex(2)> BlockKeys.Bitcoin.Address.from_public_key(xpub)
+iex(2)> BlockKeys.Bitcoin.Address.from_xpub(xpub)
 "1aiuNGfWzvaFattQKrFNqqroT9ERtEqFK"
-iex(3)> BlockKeys.Ethereum.Address.from_public_key(xpub)
+iex(3)> BlockKeys.Ethereum.Address.from_xpub(xpub)
 "0xbfb5eb28f7571c6bbf55e94aa75827e7865a0c0e"
 ```
