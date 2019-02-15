@@ -63,16 +63,13 @@ Here are the steps:
 ## Calculate master private key hash from private key and chain code
 
 ```
-iex(1)> %{ private_key: private_key, chain_code: chain_code } = BlockKeys.Bip32Mnemonic.master_keys(seed)
-%{
-  chain_code: <<113, 145, 195, 94, 170, 105, 18, 17, 17, 182, 22, 144, 118, 37,
-    125, 140, 53, 20, 236, 95, 178, 2, 123, 70, 132, 73, 116, 63, 48, 205, 237,
-    240>>,
-  private_key: <<171, 225, 133, 190, 77, 45, 123, 69, 76, 189, 218, 198, 15,
-    195, 157, 184, 133, 130, 105, 77, 106, 57, 206, 251, 102, 183, 90, 236, 206,
-    162, 34, 118>>
-}
-iex(2)> BlockKeys.Bip32Mnemonic.master_private_key(private_key, chain_code)
+iex(1)> { private_key, chain_code } = BlockKeys.Bip32Mnemonic.master_keys(seed)
+{<<113, 145, 195, 94, 170, 105, 18, 17, 17, 182, 22, 144, 118, 37,
+    125, 140, 53, 20, 236, 95, 178, 2, 123, 70, 132, 73, 116, 63, 48, 205, 237, 240>>,
+ <<171, 225, 133, 190, 77, 45, 123, 69, 76, 189, 218, 198, 15,
+    195, 157, 184, 133, 130, 105, 77, 106, 57, 206, 251, 102, 183, 90, 236, 206, 162, 
+    34, 118>>}
+iex(2)> BlockKeys.Bip32Mnemonic.master_private_key({private_key, chain_code})
 "xprv9s21ZrQH143K3BwM39ubv3fkaHxCN6M4roETEg68Jviq9AnbRjmqVAF4qJHkoLqgSv2bNqYTnRNY9yBQhjNYceZ1NxiDe8WcNJAeWetCvfR"
 ```
 
