@@ -1,5 +1,9 @@
 # BlockKeys
 
+## BIP44 Derivation Summary
+
+![BIP44 Derivation Diagram](https://i.imgur.com/6O4WD2J.png)
+
 ## Generate 24 word phrase
 
 The mnemonic generator from random entropy is currently implemented. 
